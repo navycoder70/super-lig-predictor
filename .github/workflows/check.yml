@@ -1,0 +1,36 @@
+name: Forecast tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test-only
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci && npm run build && npm test
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - run: node verify.cjs
+        env:
+          BROWSER: chrome
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m uvicorn api:app &
+          pid=$!
+          trap 'kill $pid' EXIT
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/seasons/2010 | python -c "import sys,json; assert len(json.load(sys.stdin)) == 306"
+        env:
+          DATABASE_URL: postgresql://postgres:test-only@localhost/postgres

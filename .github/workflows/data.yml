@@ -1,15 +1,20 @@
-name: Results
-on: [push, workflow_dispatch]
+name: Refresh season
+on:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  data:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p raw && python fetch.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install lightgbm numpy
+      - run: mkdir -p raw && python fetch.py && python train.py
+      - run: node test.cjs
       - uses: actions/upload-artifact@v4
         with:
-          name: matches
-          path: raw/*.csv
-          retention-days: 1
+          name: updated-results
+          path: docs/*.json

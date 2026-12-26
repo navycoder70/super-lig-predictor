@@ -1,0 +1,412 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  background: #f3f6f4;
+  color: #172b28;
+}
+.wrap {
+  max-width: 1140px;
+  padding: 0 24px;
+  margin: auto;
+}
+.flex,
+.logo,
+.controls,
+nav div,
+.club,
+.chance {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.flex {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  background: #102622;
+  color: #d6e4de;
+}
+header .flex {
+  height: 76px;
+}
+.logo {
+  gap: 6px;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+em {
+  color: #bcfa56;
+  font-style: normal;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 10px 14px;
+  accent-color: #0b7357;
+}
+button:hover {
+  background: #dfeae4;
+}
+nav {
+  background: white;
+  border-bottom: 1px solid #dce5de;
+}
+nav div {
+  overflow: auto;
+  white-space: nowrap;
+}
+nav button {
+  border-radius: 0;
+  padding: 17px 8px;
+  border-bottom: 3px solid transparent;
+  color: #596d66;
+}
+.active {
+  color: #00664c;
+  border-color: #00896a;
+}
+.hero {
+  background:
+    radial-gradient(circle at 79% 64%, #286a50, transparent 44%), #103e34;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+  border-radius: 22px;
+  margin: 28px 0;
+  padding: 34px 44px;
+}
+.pitch {
+  position: absolute;
+  inset: -50% -10% -50% 44%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 53px,
+    #c3ffd825 54px 55px
+  );
+  z-index: -1;
+}
+.cup {
+  position: absolute;
+  width: 33%;
+  height: 86%;
+  right: 6%;
+  top: 8%;
+  z-index: -1;
+  transform: rotate(9deg);
+}
+small {
+  font-weight: 700;
+  color: #c0fa59;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+h1,
+h2,
+.big {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 26px 0 16px;
+}
+h1 {
+  font-size: 34px;
+}
+.hero h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 17px 0 4px;
+}
+.big {
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 800;
+  margin: 0;
+  color: #c0fa59;
+}
+.hero p {
+  margin: 6px 0 22px;
+  color: #d4e8df;
+}
+.lime,
+.lime:hover {
+  background: #c0fa59;
+  color: #103326;
+}
+.heading {
+  margin: 30px 0 16px;
+}
+.heading h2 {
+  margin: 0;
+}
+.heading span,
+p,
+footer {
+  color: #52655e;
+}
+.panel,
+.note {
+  border: 1px solid #dde6e1;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pad,
+.note {
+  padding: 22px;
+}
+.pad h2:first-child {
+  margin-top: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 13px 20px;
+  border-bottom: 1px solid #edf1ee;
+}
+th {
+  color: #53665e;
+  font-size: 13px;
+  background: #fafcfb;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: white;
+}
+tr:hover td {
+  background: #f2faf3;
+}
+.club {
+  padding: 0;
+  gap: 10px;
+}
+.club i {
+  display: inline-grid;
+  place-items: center;
+  font: 700 10px Arial;
+  background: #245d49;
+  color: white;
+  border-radius: 8px 8px 15px 15px;
+  width: 31px;
+  height: 33px;
+}
+.chance {
+  justify-content: flex-end;
+}
+.chance b {
+  min-width: 73px;
+}
+.track {
+  width: clamp(70px, 13vw, 180px);
+  height: 9px;
+  background: #eaf0ec;
+  border-radius: 6px;
+}
+.track div {
+  background: #009472;
+  height: 100%;
+  border-radius: 6px;
+}
+.up {
+  color: #00765e;
+}
+.controls {
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+label {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  min-width: 145px;
+  font-weight: 600;
+}
+select {
+  background: #f5f8f6;
+  border: 1px solid #d8e3db;
+  padding: 9px;
+}
+.alt,
+.note {
+  background: #e3f6d7;
+}
+.go {
+  background: #076149;
+  color: white;
+}
+.go:hover {
+  background: #134437;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f3f6f4;
+  padding: 14px 0;
+}
+.match {
+  display: grid;
+  grid-template-columns: 42px 1fr auto 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-bottom: 1px solid #e6ede9;
+}
+.match b:first-of-type {
+  text-align: right;
+}
+.match select {
+  margin: 2px;
+  padding: 6px;
+}
+.match details {
+  grid-column: 1/-1;
+  text-align: center;
+  color: #46625b;
+  font-size: 13px;
+}
+.fixed {
+  background: #f0fbdc;
+}
+summary {
+  cursor: pointer;
+}
+.line {
+  padding: 14px 16px;
+  margin: 0;
+  border-bottom: 1px solid #e6ede9;
+}
+.loading,
+[role="alert"] {
+  margin: 10vh auto;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+#chart {
+  height: 300px;
+}
+footer {
+  padding: 34px 0;
+  font-size: 14px;
+}
+a {
+  color: #086647;
+}
+@media (max-width: 720px) {
+  body {
+    font-size: 14px;
+  }
+  .wrap {
+    padding: 0 12px;
+  }
+  header .flex {
+    height: 61px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  nav div {
+    gap: 5px;
+  }
+  .hero {
+    padding: 21px 16px;
+    margin: 17px 0;
+  }
+  .cup {
+    right: 0;
+    top: 14%;
+    height: 42%;
+    width: 32%;
+  }
+  .hero h1 {
+    max-width: 70%;
+  }
+  .hero small {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  td,
+  th {
+    padding: 11px 9px;
+  }
+  .club {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .club i {
+    width: 26px;
+    height: 28px;
+    font-size: 9px;
+  }
+  .track {
+    display: none;
+  }
+  .chance b {
+    min-width: 0;
+  }
+  .match {
+    font-size: 12px;
+    grid-template-columns: 1fr auto 1fr 22px;
+    gap: 4px;
+    padding: 10px 4px;
+  }
+  .match span {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .match button {
+    padding: 3px;
+  }
+  .match select {
+    padding: 6px 2px;
+  }
+  .match b {
+    overflow-wrap: anywhere;
+  }
+  .pad {
+    padding: 14px;
+  }
+  .flex {
+    gap: 6px;
+  }
+  .sticky button {
+    padding: 10px;
+  }
+  .heading {
+    gap: 5px;
+  }
+  .controls select {
+    max-width: 100%;
+  }
+}
