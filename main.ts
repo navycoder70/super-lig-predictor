@@ -8,6 +8,10 @@ import { TooltipComponent, GridComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 use([BarChart, TooltipComponent, GridComponent, CanvasRenderer]);
 class League {
+  completedWeeks = 0;
+  remainingWeeks = 0;
+  progress = 0;
+  fixedCount = 0;
   target = 0;
   impact(c) {
     const a = c.slice(0, 7);
@@ -147,6 +151,14 @@ class League {
   async ngOnInit() {
     try {
       this.d = await (await fetch("data.json")).json();
+      const weeks = new Set(this.d.games.map(([week]) => week));
+      const openWeeks = new Set(
+        this.d.games.filter((g) => g[3] === undefined).map(([week]) => week),
+      );
+      this.remainingWeeks = openWeeks.size;
+      this.completedWeeks = weeks.size - openWeeks.size;
+      const played = this.d.games.filter((g) => g[3] !== undefined).length;
+      this.progress = Math.round((100 * played) / this.d.games.length);
       this.table = this.d.names.map((name, i) => ({
         i,
         name,
@@ -272,6 +284,7 @@ class League {
     this.busy = true;
     this.dirty = false;
     const until = (this.games[0]?.w || 1) + this.duration - 1;
+    this.fixedCount = this.picks;
     this.desc =
       this.picks +
       " sabit skor" +
@@ -300,6 +313,7 @@ class League {
   clear() {
     this.scores = {};
     this.scenario = false;
+    this.fixedCount = 0;
     this.dirty = false;
     this.res = this.base;
     this.attack = this.penalty = this.week = 0;
@@ -332,7 +346,22 @@ Component({
 <path stroke="#edffc9" stroke-width="9" stroke-linecap="round" d="M61 24H189M81 199H169"/>
 </svg></section>
 @if(scenario){<section class="flex note">{{desc}}<button (click)="clear()">Gerçek sonuçlara dön</button></section>}
-<div class="flex heading"><h2>Şampiyonluk yarışı</h2><span>{{d.games.length-games.length}} maç oynandı · {{games.length}} maç kaldı</span></div>
+<section class="panel season" aria-label="Sezon ilerlemesi">
+  <div class="flex"><strong>2026–2027 Süper Lig Sezonu</strong><b class="up">Sezonun %{{progress}}’si tamamlandı</b></div>
+  <div class="rail" aria-hidden="true"><div [style.width.%]="progress"></div></div>
+  <div class="flex weeks"><span>{{completedWeeks}} hafta tamamlandı</span><span>{{remainingWeeks}} hafta kaldı</span></div>
+  <details>
+    <summary>Nasıl hesaplanıyor?</summary>
+    <p>{{d.names.length}} takımın her biri {{completedWeeks+remainingWeeks}} maç oynuyor. Her maçta iki takım yer aldığı için ligde toplam {{d.games.length}} maç var.</p>
+    <p>Şu ana kadar {{d.games.length-games.length}} maç oynandı, {{games.length}} maç kaldı. Yüzdeyi oynanan maç sayısını toplam maç sayısına bölerek hesaplıyoruz. Bir hafta ancak bütün maçları bitince tamamlanıyor.</p>
+    @if(fixedCount){<p>Senaryonda {{fixedCount}} maçın skorunu sen belirledin. Bu skorlar gerçek sezonun ilerlemesini değiştirmez.</p>}
+    @if(games.length>fixedCount){
+      <p>Model, sonuçları belli olan maçları sabit tutar. Kalan {{games.length-fixedCount}} maç için 100.000 farklı sezon oynatır. Bu, toplam <b>{{fmt((games.length-fixedCount)*100000,0)}} maç simülasyonu</b> demek.</p>
+    }@else{<p>Tüm skorlar belli olduğu için tahmin edilecek maç kalmadı.</p>}
+    <p>{{d.names[fav.i]}}, 100.000 sezonun {{fmt(fav.wins,0)}} tanesinde şampiyon oldu. Yukarıdaki {{pct(fav.wins)}} oranı buradan geliyor.</p>
+  </details>
+</section>
+<div class="flex heading"><h2>Şampiyonluk yarışı</h2></div>
 <section class="panel scroll"><table><thead><tr><th>Takım</th><th>Puan</th><th>Sezon sonu</th><th>Şampiyonluk</th>@if(scenario){<th>İlk tahmin</th><th>Fark (puan)</th>}<th>İlk 4</th><th>Son 3</th></tr></thead><tbody>
 @for(r of order;track r.i){<tr><td><button class="club" (click)="choose(r.i);go(3)"><i [style.background]="colors[r.i]">{{codes[r.i]}}</i>{{d.names[r.i]}}</button></td>
 <td>{{table[r.i].p}}</td><td>{{fmt(r.sum/100000)}}</td><td><div class="chance"><div class="track"><div [style.width.%]="r.wins/1000"></div></div><b>{{pct(r.wins)}}</b></div></td>

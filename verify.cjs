@@ -35,12 +35,36 @@ const { chromium } = require("playwright-core"),
     await p.waitForSelector(".big");
     console.log(await p.innerText(".big"));
     if (!live) await p.screenshot({ path: "preview.png" });
+    const { games } = require("./docs/data.json");
+    const remaining = games.filter((g) => g.length === 3);
+    const weeks = new Set(remaining.map((g) => g[0])).size;
+    const checkCount = async (count) => {
+      await p.click(".season summary");
+      assert(
+        (await p.innerText(".season details")).includes(
+          (count * 100000).toLocaleString("tr-TR") + " maç simülasyonu",
+        ),
+      );
+      await p.click(".season summary");
+    };
+    assert(
+      (await p.innerText(".weeks")).includes(34 - weeks + " hafta tamamlandı"),
+    );
+    assert((await p.innerText(".weeks")).includes(weeks + " hafta kaldı"));
+    assert(
+      (await p.innerText(".season")).includes(
+        "%" +
+          Math.round((100 * (games.length - remaining.length)) / games.length),
+      ),
+    );
+    await checkCount(remaining.length);
     const click = (t) => p.getByRole("button", { name: t }).first().click();
     await click("Senaryo kur");
     await p.locator(".match select").first().selectOption({ label: "3" });
     await p.locator(".match select").nth(1).selectOption({ label: "2" });
     await click("Hesapla");
     await p.waitForSelector(".note");
+    await checkCount(remaining.length - 1);
     assert.match(await p.innerText(".note"), /1 sabit/);
     await click("Senaryo kur");
     await p
@@ -53,6 +77,7 @@ const { chromium } = require("playwright-core"),
     assert.equal(await p.innerText("h1"), "Fenerbahçe");
     await click("Gerçek sonuçlara dön");
     await p.setViewportSize({ width: 360, height: 800 });
+    await checkCount(remaining.length);
     for (const s of [
       "Tahminler",
       "Puan durumu",

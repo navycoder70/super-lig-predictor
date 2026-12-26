@@ -410,3 +410,55 @@ a {
     max-width: 100%;
   }
 }
+
+.season {
+  padding: 18px 24px;
+}
+.season strong {
+  font-size: 17px;
+}
+.season .rail {
+  height: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0 7px;
+  background: #e4ede9;
+}
+.season .rail div {
+  background: #008669;
+  height: 100%;
+  border-radius: inherit;
+}
+.weeks {
+  font-size: 14px;
+  color: #465e54;
+}
+.weeks span:first-child {
+  color: #00694e;
+  font-weight: 600;
+}
+.season details {
+  border-top: 1px solid #e3ebe6;
+  margin-top: 13px;
+  padding-top: 10px;
+}
+.season summary {
+  color: #00694e;
+  font-size: 14px;
+  font-weight: 650;
+}
+.season p {
+  max-width: 80ch;
+  margin: 11px 0 0;
+}
+@media (max-width: 600px) {
+  .season {
+    padding: 15px;
+  }
+  .season .flex {
+    gap: 4px;
+  }
+  .weeks {
+    font-size: 13px;
+  }
+}
